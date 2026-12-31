@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f0f10">
+<title>GoldSignal</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+body{margin:0 auto;max-width:560px;padding:16px;background:#0f0f10;color:#eee;font:15px system-ui,sans-serif}
+h1{color:#d4af37;margin:0}h2{color:#d4af37;font-size:16px;margin:0 0 8px}
+section{background:#1a1a1d;border-radius:12px;padding:14px;margin-top:12px}
+input,button{font:inherit;border-radius:8px;border:1px solid #444;background:#111;color:#eee;padding:8px;box-sizing:border-box}
+input{width:100%;margin:4px 0 8px}button{background:#d4af37;color:#111;border:0;font-weight:600;margin:2px 4px 2px 0}
+canvas{width:100%;height:220px}small{color:#999}
+.BUY{color:#3ddc84}.SELL{color:#ff5c5c}#price{font-size:30px}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:4px 0;border-bottom:1px solid #333}
+</style>
+</head>
+<body>
+<h1>GoldSignal</h1>
+<small>XAUUSD. Bukan saran keuangan. Trading berisiko tinggi dan modal bisa habis.</small>
+
+<section>
+  <div id="price">-</div><small id="status">Masukkan API key untuk mulai.</small>
+  <div><button data-tf="1">M15</button><button data-tf="4">H1</button><button data-tf="16">H4</button></div>
+  <canvas id="chart" width="560" height="220"></canvas>
+</section>
+
+<section><h2>Sinyal aktif</h2><div id="signal">Belum ada data.</div></section>
+
+<section><h2>Kalkulator lot</h2>
+  Modal (USD)<input id="balance" type="number" value="1000">
+  Risiko (%)<input id="risk" type="number" value="1" step="0.5">
+  Jarak SL (USD harga)<input id="sldist" type="number" value="8" step="0.1">
+  <div id="lot"></div>
+  <small>Asumsi 1 lot = 100 oz. Cek spesifikasi broker Anda.</small>
+</section>
+
+<section><h2>Backtest dan riwayat</h2><div id="stats">-</div><table id="history"></table>
+  <small>Hasil simulasi data masa lalu, bukan transaksi nyata dan bukan jaminan ke depan. Satuan R = kelipatan risiko per posisi.</small></section>
+
+<section><h2>Pengaturan</h2>
+  API key Twelve Data<input id="key" type="password" autocomplete="off">
+  Spread + slippage (USD)<input id="cost" type="number" value="0.4" step="0.1">
+  Jadwal berita besar (waktu lokal)<input id="news" type="datetime-local">
+  <button id="addNews">Tambah berita</button><button id="clearNews">Hapus semua</button>
+  <div id="newsList"></div>
+  <button id="save">Simpan dan muat data</button><button id="notif">Aktifkan notifikasi</button><br>
+  <small>Key disimpan di perangkat ini saja. Notifikasi hanya bekerja selama aplikasi terbuka.</small>
+</section>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
